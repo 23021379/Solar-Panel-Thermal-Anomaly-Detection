@@ -135,5 +135,5 @@ Completed for **KV5036: Computer Vision**, BSc Data Science, Northumbria Univers
 ## Contact
 
 **Brandon Henson**
-📧 brandonkhenson0304@gmail.com
-🔗 [github.com/23021379](https://github.com/23021379)
+ brandonkhenson0304@gmail.com
+ [github.com/23021379](https://github.com/23021379)
