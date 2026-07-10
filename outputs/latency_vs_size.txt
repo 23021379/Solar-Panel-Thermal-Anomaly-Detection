@@ -1,0 +1,65 @@
+Sum probability > 0.5:
+
+Name            | Latency (ms) |    Recall | Size (MB) |     Params
+-----------------------------------------------------------------
+KMeans          |        0.012 |    0.8180 |      0.02 |          0
+LightGBM        |        2.501 |    0.7387 |      0.38 |         -1
+Random Forest   |        8.416 |    0.7587 |      7.92 |         -1
+SVM             |        2.626 |    0.6380 |     25.54 |         -1
+Tiny MLP        |       57.411 |    0.0000 |      1.54 |     131329
+Micro-CNN       |       63.051 |    0.6613 |      1.50 |     127809
+Trunc ResNet    |       73.650 |    1.0000 |    589.02 |   51610113
+
+
+Sum probability > 0.2:
+
+Name            | Latency (ms) |    Recall | Size (MB) |     Params
+-----------------------------------------------------------------
+KMeans          |        0.007 |    0.8180 |      0.02 |          0
+LightGBM        |        2.832 |    0.7387 |      0.38 |         -1
+Random Forest   |        7.542 |    0.7587 |      7.92 |         -1
+SVM             |        2.920 |    0.6380 |     25.54 |         -1
+Tiny MLP        |       65.213 |    1.0000 |      1.54 |     131329
+Micro-CNN Native |       64.227 |    0.8573 |      1.50 |     127809
+Trunc ResNet    |       68.776 |    1.0000 |      1.21 |     246273
+
+
+
+Benchmarking latency (500 passes) …
+  Micro-CNN     | Native                        6.38 ms
+  Micro-CNN     | Padding                       8.05 ms
+  Micro-CNN     | Interp                       12.39 ms
+  MobNet-Base   | Padding                     161.74 ms
+  MobNet-Base   | Interp                      212.71 ms
+  MobNet-Trunc  | Padding                      76.24 ms
+  MobNet-Trunc  | Interp                       72.45 ms
+  ResNet-Base   | Padding                     238.73 ms
+  ResNet-Base   | Interp                      243.85 ms
+  ResNet-Trunc  | Padding                      67.70 ms
+  ResNet-Trunc  | Interp                       61.49 ms
+  Saved → e:\UNI\computer vision\2020-02-14_InfraredSolarModules\InfraredSolarModules\outputs\preprocessing_comparison\latency_comparison.png
+
+==============================================================================
+                Variant  PR-AUC  Recall@0.5  Latency (ms)  Size (MB)   Params
+ Micro-CNN     | Native  0.9289      0.6853         6.380       1.50   127809
+Micro-CNN     | Padding  0.9411      0.7987         8.050       4.91   424961
+ Micro-CNN     | Interp  0.9442      0.8507        12.389       4.91   424961
+MobNet-Base   | Padding  0.9056      0.7473       161.742      10.07  2340033
+ MobNet-Base   | Interp  0.8948      0.7340       212.712      10.07  2340033
+MobNet-Trunc  | Padding  0.8996      0.7620        76.242       0.93   131777
+ MobNet-Trunc  | Interp  0.7171      0.7813        72.449       0.93   131777
+ResNet-Base   | Padding  0.6253      0.9033       238.735      92.05 23718913
+ ResNet-Base   | Interp  0.7500      0.0000       243.852      92.05 23718913
+ResNet-Trunc  | Padding  0.6184      0.0000        67.703       1.21   246273
+ ResNet-Trunc  | Interp  0.6375      0.0000        61.490       1.21   246273
+==============================================================================
+
+
+1. Architectural Enhancements
+Attention Mechanisms (CBAM or SE Blocks): Squeeze-and-Excitation (SE) or Convolutional Block Attention Module (CBAM) are tiny layers you can insert into any CNN. They act as a mathematical "spotlight," training the network to weigh certain channels (like your Gamma 2.0 features) or spatial regions heavier than the background.
+Modifying the Receptive Field (First Layer Tuning): Standard ResNet starts with a massive 7x7 convolution and aggressive pooling. If your thermal anomalies (like micro-cracks) are only a few pixels wide, ResNet might destroy them in block 1. Reducing the stride or kernel size in the first block preserves fine-grained thermal details.
+Feature Pyramid Networks (FPN): Commonly used in object detection, this allows the network to process the image at multiple scales simultaneously. It ensures the model catches both massive anomalies (vegetation overgrowth) and tiny ones (a single malfunctioning diode).
+2. Loss Function Tweaks (Crucial for Recall)
+Focal Loss: Standard Cross-Entropy loss cares about overall accuracy. Focal loss explicitly forces the network to care more about the hard-to-classify examples and heavily penalizes False Negatives. This is the single best mathematical trick to artificially boost Recall.
+Weighted Cross-Entropy: Simply applying a massive multiplier (e.g., 5x) to the loss when the model misses a "defective" panel.
+

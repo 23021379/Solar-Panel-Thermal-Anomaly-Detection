@@ -1,0 +1,146 @@
+70 base, 30 kernel
+
+======================================================================
+Method          | Model      | Latency (ms) | Accuracy   | Recall    
+----------------------------------------------------------------------
+baseline        | KMeans     | 0.0024       | 0.6030     | 0.8253    
+baseline        | LightGBM   | 0.0054       | 0.8030     | 0.7367        
+sobel_base      | KMeans     | 0.0019       | 0.5990     | 0.8093    
+sobel_base      | LightGBM   | 0.0037       | 0.8087     | 0.7553    
+sobel_clahe     | KMeans     | 0.0029       | 0.5777     | 0.8233    
+sobel_clahe     | LightGBM   | 0.0112       | 0.8073     | 0.7787    
+laplacian_base  | KMeans     | 0.0040       | 0.5993     | 0.8147    
+laplacian_base  | LightGBM   | 0.0117       | 0.8023     | 0.7313    
+laplacian_clahe | KMeans     | 0.0041       | 0.5793     | 0.8200    
+laplacian_clahe | LightGBM   | 0.0114       | 0.8003     | 0.7773    
+======================================================================
+
+30 base, 70 kernel
+
+======================================================================
+Method          | Model      | Latency (ms) | Accuracy   | Recall    
+----------------------------------------------------------------------
+baseline        | KMeans     | 0.0021       | 0.6030     | 0.8253    
+baseline        | LightGBM   | 0.0037       | 0.8030     | 0.7367    
+sobel_base      | KMeans     | 0.0019       | 0.5047     | 0.5073    
+sobel_base      | LightGBM   | 0.0029       | 0.8083     | 0.7740    
+sobel_clahe     | KMeans     | 0.0017       | 0.5653     | 0.6707    
+sobel_clahe     | LightGBM   | 0.0029       | 0.7423     | 0.7460    
+laplacian_base  | KMeans     | 0.0017       | 0.5157     | 0.5947    
+laplacian_base  | LightGBM   | 0.0038       | 0.7640     | 0.7233    
+laplacian_clahe | KMeans     | 0.0017       | 0.5803     | 0.7147    
+laplacian_clahe | LightGBM   | 0.0030       | 0.7200     | 0.7007    
+======================================================================
+
+
+comparing preprocessing techniques using kmeans and lgbm:
+======================================================================
+Method          | Model      | Latency (ms) | Accuracy   | Recall    
+----------------------------------------------------------------------
+baseline        | KMeans     | 0.0018       | 0.6030     | 0.8240    
+baseline        | LightGBM   | 0.0039       | 0.8280     | 0.7513    
+baseline        | LightGBM_L | 0.0097       | 0.8650     | 0.8193    
+clahe           | KMeans     | 0.0013       | 0.5620     | 0.7853    
+clahe           | LightGBM   | 0.0027       | 0.8020     | 0.7873    
+clahe           | LightGBM_L | 0.0086       | 0.8423     | 0.8193    
+gamma_1.5       | KMeans     | 0.0016       | 0.5967     | 0.8460    
+gamma_1.5       | LightGBM   | 0.0029       | 0.8187     | 0.7493    
+gamma_1.5       | LightGBM_L | 0.0101       | 0.8640     | 0.8173    
+gamma_2.0       | KMeans     | 0.0013       | 0.5907     | 0.8540    
+gamma_2.0       | LightGBM   | 0.0027       | 0.8240     | 0.7573    
+gamma_2.0       | LightGBM_L | 0.0066       | 0.8550     | 0.8073    
+histeq          | KMeans     | 0.0016       | 0.5530     | 0.5753    
+histeq          | LightGBM   | 0.0029       | 0.8233     | 0.7847    
+histeq          | LightGBM_L | 0.0076       | 0.8673     | 0.8440    
+minmax          | KMeans     | 0.0014       | 0.6660     | 0.4260    
+minmax          | LightGBM   | 0.0026       | 0.8483     | 0.7987    
+minmax          | LightGBM_L | 0.0064       | 0.8800     | 0.8367    
+laplacian       | KMeans     | 0.0013       | 0.5993     | 0.8160    
+laplacian       | LightGBM   | 0.0022       | 0.8187     | 0.7407    
+laplacian       | LightGBM_L | 0.0093       | 0.8503     | 0.7873    
+sobel           | KMeans     | 0.0021       | 0.5980     | 0.8113    
+sobel           | LightGBM   | 0.0027       | 0.8373     | 0.7760    
+sobel           | LightGBM_L | 0.0093       | 0.8703     | 0.8287    
+sigmoid         | KMeans     | 0.0013       | 0.5463     | 0.5673    
+sigmoid         | LightGBM   | 0.0026       | 0.8657     | 0.8147    
+sigmoid         | LightGBM_L | 0.0086       | 0.8947     | 0.8507    
+tophat          | KMeans     | 0.0013       | 0.6050     | 0.8280    
+tophat          | LightGBM   | 0.0027       | 0.8383     | 0.7607    
+tophat          | LightGBM_L | 0.0070       | 0.8770     | 0.8300    
+cubic           | KMeans     | 0.0013       | 0.5697     | 0.2660    
+cubic           | LightGBM   | 0.0021       | 0.8243     | 0.7467    
+cubic           | LightGBM_L | 0.0085       | 0.8580     | 0.8080    
+square          | KMeans     | 0.0014       | 0.5863     | 0.3847    
+square          | LightGBM   | 0.0023       | 0.8070     | 0.7273    
+square          | LightGBM_L | 0.0065       | 0.8463     | 0.7860    
+======================================================================
+
+
+
+Here is a comprehensive breakdown of the 10 preprocessing algorithms we narrowed down for your drone-edge inference model. To make this intuitive, I have grouped them by the mathematical family they belong to. 
+
+Understanding these will tell you exactly *how* the AI is "seeing" the thermal solar panels.
+
+---
+
+### Group 1: The Linear & Distribution Shifters
+These techniques try to stretch or redistribute the pixel values (0 to 255) across the available spectrum to make the image "punchier."
+
+**1. Baseline**
+*   **The Math:** $I_{out} = I_{in}$
+*   **How it works:** This is the raw 8-bit grayscale image. 0 is the coldest point the camera saw, 255 is the hottest. This depends entirely on the camera's auto-calibration during the flight.
+
+**2. MinMax (Linear Normalization)**
+*   **The Math:** $I_{out} = \left( \frac{I_{in} - Min}{Max - Min} \right) \times 255$
+*   **How it works:** Finds the absolute darkest and absolute brightest pixels in the image and mechanically stretches the rest of the pixels like a rubber band between 0 and 255. 
+*   **Thermal Impact:** It guarantees the image uses the full dynamic range. However, if there is a single dead (black) pixel and a single glare (white) pixel from sensor static, the image is already spanning 0-255, and MinMax does virtually nothing.
+
+**3. HistEq (Global Histogram Equalization)**
+*   **The Math:** Calculates the Cumulative Distribution Function (CDF) of the image's histogram and flattens it.
+*   **How it works:** It tries to make sure that no single shade of grey is used more than any other. If 80% of the image is dark grey (the healthy panel), it forces those grey pixels to spread out over the 0-255 range.
+*   **Thermal Impact:** Extremely destructive for small anomalies. Because the healthy panel dominates the pixel count, HistEq stretches the panel's tiny temperature variations into harsh, noisy static, often completely swallowing the actual hotspots.
+
+**4. CLAHE (Contrast Limited Adaptive Histogram Equalization)**
+*   **The Math:** Divides the image into an 8x8 grid. Performs HistEq on each square *independently*. Crucially, it clips the CDF at a forced limit (e.g., 2.0) to prevent the "static" explosion caused by global HistEq.
+*   **How it works:** Because it works locally, a bright hotspot in the top-left square doesn't affect the math of a cold crack in the bottom-right square. 
+*   **Thermal Impact:** It creates incredibly crisp images but can overly-texture the healthy gaps between solar cells, causing KMeans to misclassify healthy grid lines as anomalies.
+
+---
+
+### Group 2: The Non-Linear "Curve" Transformers
+Instead of stretching pixels in a straight line, these algorithms bend the values along mathematical curves to selectively crush or expand specific temperature zones.
+
+**5 & 6. Gamma Correction (1.5 and 2.0)**
+*   **The Math:** $I_{out} = \left( \frac{I_{in}}{255} \right)^{\frac{1}{\gamma}} \times 255$
+*   **How it works:** When $\gamma > 1$ (like our 1.5 and 2.0), the curve bows downward. This non-linear mapping takes everything in the low and mid-tones (the healthy panel and background) and *crushes* them toward black. Meanwhile, it takes the bright values (the hotspots) and mathematically distances them from the crushed mid-tones.
+*   **Thermal Impact:** This is the ultimate "Hotspot Hunter." Gamma 2.0 effectively turns the healthy panel to a flat, silent black, leaving the hot defective diodes or cells shining brightly. It boosts recall because false positives from panel texture disappear.
+
+**7. The Sigmoid "S-Curve"**
+*   **The Math:** $I_{out} = \frac{1}{1 + e^{-\text{gain} \times (I_{in} - \text{median})}} \times 255$
+*   **How it works:** It calculates the median pixel value (the exact temperature of the healthy panel body). The S-curve drops vertically into pure black for anything slightly colder than the median, and shoots vertically into pure white for anything slightly hotter. The mid-tones (the median) are pinned flat.
+*   **Thermal Impact:** The holy grail for *dual-class* anomalies. It turns hot diodes pure white, turns vegetation/cracks pure black, and forces the healthy panel to flat grey.
+
+---
+
+### Group 3: The Edge Detectors
+These calculate the derivatives (gradients) of the image. They don't care how hot a pixel is; they only care *how fast the temperature is changing* from one pixel to the next.
+
+**8. Sobel (First-Order Derivative)**
+*   **The Math:** Calculates gradient magnitude: $G = \sqrt{G_x^2 + G_y^2}$ using convolution kernels.
+*   **How it works:** It acts like a directional spotlight. It highlights areas where temperature rapidly shifts (the border of a hotspot, or the edge of a solar panel). 
+*   **Thermal Impact:** We blended 30% of this back over the original image. It provides LightGBM with topographically mapped "rings" around heat sources.
+
+**9. Laplacian (Second-Order Derivative)**
+*   **The Math:** $\nabla^2 f = \frac{\partial^2 f}{\partial x^2} + \frac{\partial^2 f}{\partial y^2}$
+*   **How it works:** Instead of finding the "slope" of the heat (Sobel), Laplacian finds the *acceleration*. It triggers exactly at the pixel where the heat *starts* changing, and triggers again where the heat *stops* changing (the zero-crossing).
+*   **Thermal Impact:** It creates much thinner, finer outlines than Sobel. However, because it calculates the second derivative, it is mathematically hyper-sensitive to sensor static, which is why we had to hit the image with a Gaussian blur before applying it.
+
+---
+
+### Group 4: Morphological Filters
+These don't look at contrast or edges; they look for geometric shapes (blobs).
+
+**10. Top-Hat Transform (White Top-Hat)**
+*   **The Math:** $I_{out} = I_{in} - (I_{in} \circ \text{Kernel})$ (where $\circ$ is Morphological Opening).
+*   **How it works:** We used a 5x5 circular kernel. The algorithm essentially drags this 5x5 circle across the image. It mathematically deletes any bright lighting gradient that is *larger* than the circle (like the sun glaring across the whole panel). What is left behind? Only bright blobs that are *smaller* than the 5x5 circle.
+*   **Thermal Impact:** Explicitly mathematical hotspot isolation. It ignores general panel warmth, ignores daytime lighting shifts, and isolates exactly what you are looking for: tight, concentrated, glowing anomalies.
